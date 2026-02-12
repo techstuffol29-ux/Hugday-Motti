@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Hug Day | Motiii ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+    /* --- RESET & VARIABLES --- */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    :root {
+        --primary-color: #ff4d6d;
+        --secondary-color: #ff8fa3;
+        --glass-bg: rgba(255, 255, 255, 0.15); /* Slightly clearer for calm feel */
+        --glass-border: rgba(255, 255, 255, 0.3);
+        --text-color: #ffffff;
+    }
+
+    body {
+        font-family: 'Poppins', sans-serif;
+        /* Calm Gradient - Safe & Soothing */
+        background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #fad0c4, #a18cd1);
+        background-size: 400% 400%;
+        animation: gradientBG 15s ease infinite;
+        height: 100vh;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: var(--text-color);
+        position: relative;
+    }
+
+    @keyframes gradientBG {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    /* --- FLOATING HEARTS BACKGROUND --- */
+    .hearts-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 0;
+        overflow: hidden;
+    }
+
+    .heart-float {
+        position: absolute;
+        bottom: -100px;
+        color: rgba(255, 255, 255, 0.4);
+        animation: floatUp 12s linear infinite;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+        50% { opacity: 0.6; }
+        100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* --- LOADING SCREEN --- */
+    #loader {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: #2c2c54; /* Safe dark blue, not pitch black */
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        transition: opacity 1s ease;
+    }
+
+    .heart-beat {
+        font-size: 80px;
+        color: var(--primary-color);
+        animation: heartbeat 1.2s infinite;
+    }
+
+    .loading-text {
+        margin-top: 20px;
+        font-size: 1.2rem;
+        letter-spacing: 2px;
+        color: white;
+        animation: pulse 2s infinite;
+    }
+
+    /* --- MAIN CONTAINER (GLASSMORPHISM) --- */
+    .container {
+        position: relative;
+        z-index: 10;
+        width: 90%;
+        max-width: 450px;
+        background: var(--glass-bg);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid var(--glass-border);
+        border-radius: 25px;
+        padding: 30px;
+        text-align: center;
+        box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2);
+        display: none;
+        animation: popIn 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    }
+
+    /* --- STEPS --- */
+    .step {
+        display: none;
+        animation: fadeIn 1s ease;
+    }
+    
+    .step.active {
+        display: block;
+    }
+
+    h1 {
+        font-family: 'Great Vibes', cursive;
+        font-size: 3.2rem;
+        margin-bottom: 15px;
+        text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        color: #fff0f3;
+    }
+
+    p {
+        font-size: 1.1rem;
+        line-height: 1.6;
+        margin-bottom: 25px;
+        font-weight: 300;
+        text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    }
+
+    /* --- BUTTONS --- */
+    .btn {
+        background: linear-gradient(45deg, #ff4d6d, #ff8fa3);
+        border: none;
+        padding: 12px 30px;
+        color: white;
+        font-size: 1.1rem;
+        border-radius: 50px;
+        cursor: pointer;
+        font-family: 'Poppins', sans-serif;
+        font-weight: 600;
+        box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        outline: none;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(255, 77, 109, 0.6);
+    }
+
+    .btn:active {
+        transform: scale(0.95);
+    }
+
+    /* --- IMAGES --- */
+    .gallery-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+
+    .gallery-img {
+        width: 100%;
+        height: 150px;
+        object-fit: cover;
+        border-radius: 10px;
+        border: 2px solid white;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        transition: transform 0.3s;
+    }
+
+    .gallery-img:hover {
+        transform: scale(1.05);
+    }
+
+    .final-img {
+        width: 100%;
+        max-height: 400px;
+        object-fit: contain;
+        border-radius: 15px;
+        border: 3px solid white;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        margin-bottom: 15px;
+    }
+
+    /* --- FOOTER SIGNATURE --- */
+    .signature {
+        position: fixed;
+        bottom: 15px;
+        right: 20px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: white;
+        text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        z-index: 100;
+        font-family: 'Poppins', sans-serif;
+        letter-spacing: 1px;
+        opacity: 0.9;
+    }
+
+    /* --- ANIMATIONS --- */
+    @keyframes heartbeat {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.2); }
+        100% { transform: scale(1); }
+    }
+
+    @keyframes popIn {
+        0% { transform: scale(0); opacity: 0; }
+        100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* --- MUSIC CONTROL --- */
+    #music-control {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        z-index: 100;
+        display: none;
+    }
+    </style>
+</head>
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="https://files.catbox.moe/kzbmcr.mp3" type="audio/mp3">
+</audio>
+
+<div id="loader">
+    <div class="heart-beat"><i class="fas fa-heart"></i></div>
+    <div class="loading-text">Loading Love...</div>
+</div>
+
+<div class="hearts-bg" id="hearts-container"></div>
+
+<div id="music-control" onclick="toggleMusic()">
+    <i class="fas fa-music"></i>
+</div>
+
+<div class="container" id="mainContainer">
+    
+    <div class="step active" id="step1">
+        <h1>Hey Motii 🌸 </h1>
+        <p>Every hug is a silent I love you.</p>
+        <div style="font-size: 50px; margin-bottom: 20px; color: #fff;">💌</div>
+        <button class="btn" onclick="nextStep(2)">Tap to Open</button>
+    </div>
+
+    <div class="step" id="step2">
+        <h1>Safe Haven</h1>
+        <p>Your hug is my safe haven in a stormy world.</p>
+        <div style="font-size: 50px; margin-bottom: 20px; color: #ff4d6d;">
+            <i class="fas fa-shield-heart"></i>
+        </div>
+        <button class="btn" onclick="nextStep(3)">See Memories</button>
+    </div>
+
+    <div class="step" id="step3">
+        <h1>My Happy Place</h1>
+        <div class="gallery-grid">
+            <img src="https://i.postimg.cc/7h5RGD8c/b0971693fee5c6ecd8f1e188ee30eab5.jpg" alt="Memory 1" class="gallery-img">
+            <img src="https://i.postimg.cc/Y9nVC0ZK/1875f4b639e63dcfb4192a477923b2cb.jpg" alt="Memory 2" class="gallery-img">
+            <img src="https://i.postimg.cc/BZd3T7Y7/7ef78f4c14cba411945b4a3a5c3652bd.jpg" alt="Memory 3" class="gallery-img">
+            <img src="https://i.postimg.cc/SQw461TH/70cfa2ea7d4a5d663a91ec34e5d5dc45.jpg" alt="Memory 4" class="gallery-img">
+        </div>
+        <p>Your hugs are my happy place. Never knew a hug could feel like home.</p>
+        <button class="btn" onclick="nextStep(4)">Continue</button>
+    </div>
+
+    <div class="step" id="step4">
+        <h1>My Comfort</h1>
+        <p>You’re my calm, my comfort, my favourite place to be.</p>
+        <div style="font-size: 50px; margin-bottom: 20px; animation: heartbeat 1.5s infinite;">💓</div>
+        <button class="btn" onclick="nextStep(5)">The Surprise</button>
+    </div>
+
+    <div class="step" id="step5">
+        <h1>Happy Hug Day,<br>Motiii ❤️</h1>
+        <img src="https://i.postimg.cc/qvby7kY7/44f9888762ca6a0928819ead3fe1f7de.jpg" alt="Hug Day" class="final-img">
+        <p>Sending you a virtual hug that never ends!<br>I Love You!</p>
+    </div>
+
+</div>
+
+<div class="signature">Made by Rakesh</div>
+
+<script>
+    // --- LOADING LOGIC ---
+    window.addEventListener('load', () => {
+        setTimeout(() => {
+            document.getElementById('loader').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('loader').style.display = 'none';
+                document.getElementById('mainContainer').style.display = 'block';
+                createHearts();
+            }, 1000);
+        }, 2000);
+    });
+
+    // --- STEP LOGIC ---
+    function nextStep(stepNumber) {
+        // Hide all steps
+        const steps = document.querySelectorAll('.step');
+        steps.forEach(step => step.classList.remove('active'));
+
+        // Show target step
+        const target = document.getElementById('step' + stepNumber);
+        if(target) {
+            target.classList.add('active');
+        }
+
+        // Play Music on Step 2 click
+        const audio = document.getElementById('bgMusic');
+        if (stepNumber === 2 && audio.paused) {
+            audio.play().catch(error => {
+                console.log("Audio autoplay restriction handled.");
+            });
+            document.getElementById('music-control').style.display = 'flex';
+        }
+
+        // Trigger Confetti on Step 5
+        if (stepNumber === 5) {
+            launchConfetti();
+        }
+    }
+
+    // --- MUSIC TOGGLE ---
+    function toggleMusic() {
+        const audio = document.getElementById('bgMusic');
+        const icon = document.querySelector('#music-control i');
+        if (audio.paused) {
+            audio.play();
+            icon.classList.remove('fa-volume-mute');
+            icon.classList.add('fa-music');
+        } else {
+            audio.pause();
+            icon.classList.remove('fa-music');
+            icon.classList.add('fa-volume-mute');
+        }
+    }
+
+    // --- FLOATING HEARTS GENERATOR ---
+    function createHearts() {
+        const container = document.getElementById('hearts-container');
+        const heartCount = 20;
+        
+        for (let i = 0; i < heartCount; i++) {
+            let heart = document.createElement('i');
+            heart.classList.add('fas', 'fa-heart', 'heart-float');
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 5 + 6) + 's';
+            heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            container.appendChild(heart);
+        }
+    }
+
+    // --- SOFT CONFETTI FOR STEP 5 ---
+    function launchConfetti() {
+        const colors = ['#ff4d6d', '#ff9a9e', '#fff'];
+        for(let i=0; i<60; i++) {
+            const conf = document.createElement('div');
+            conf.style.position = 'fixed';
+            conf.style.top = '-10px';
+            conf.style.left = Math.random() * 100 + 'vw';
+            conf.style.width = '8px';
+            conf.style.height = '8px';
+            conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            conf.style.zIndex = '1000';
+            conf.style.borderRadius = '50%';
+            conf.style.animation = `fall ${Math.random() * 3 + 3}s linear forwards`;
+            document.body.appendChild(conf);
+        }
+        
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes fall {
+                to { transform: translateY(100vh); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    }
+</script>
+
+</body>
+</html>
